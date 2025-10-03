@@ -7,7 +7,13 @@ class MoviesController < ApplicationController
   end
 
   def index
-    @movies = Movie.all
+    @all_ratings = Movie.all_ratings
+
+    @ratings_to_show = params[:ratings]&.keys || @all_ratings
+  
+    @sort_by = params[:sort_by] || 'title'
+  
+    @movies = Movie.where(rating: @ratings_to_show).order(@sort_by)
   end
 
   def new
